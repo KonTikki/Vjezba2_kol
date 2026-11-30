@@ -22,6 +22,17 @@ app.post("/api/unos", (req, res) => {
     res.send(results);
 });
 
+app.get("/api/knjige/:naziv", (req, res) =>{
+    const naziv = req.params.naziv;
+    res.send("Naziv knjige: "+naziv)
+})
+
+app.post("/api/knjige/:id", (req, res) =>{
+    const id = req.params.id;
+    const naslov = req.body.naslov
+    res.send("Id knjige je: "+id+". Naziv knjige: "+naslov)
+})
+
 app.listen(port, function () {
     console.log('Node app is running on port '+ port);
 });
